@@ -1,0 +1,683 @@
+    <!DOCTYPE html>
+    <html lang="es-CO">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <!-- Seguridad (CSP): el navegador solo acepta código de este sitio y de cdnjs (GSAP), estilos de aquí
+             y de Google Fonts, letras de Google Fonts e imágenes de aquí. Si alguien lograra meter un script, se bloquea.
+             OJO: si algún día se agrega otro servicio (pasarela de pago, analítica), hay que sumarlo aquí -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+        <!-- Entrada elegante: este script corre ANTES de que se dibuje la página, para decidir si se muestra.
+             Solo la primera vez por visita, y nunca a quien pidió menos movimiento o pausó el movimiento.
+             Si falla, no pasa nada: la página se ve sin entrada -->
+        <script src="js/entrada.js"></script>
+        <!-- Título y descripción: lo que muestra Google en los resultados -->
+        <title>Perfumes originales en Cali | S. B. Privé</title>
+        <meta name="description" content="Perfumes originales árabes, de diseñador y de nicho, y decants para probarlos antes de comprar el frasco. Envíos a toda Colombia. Pide por WhatsApp.">
+        <!-- Dirección oficial de la página (si cambia el dominio, cambiar también og:url y og:image) -->
+        <link rel="canonical" href="https://sbprive.com/">
+
+        <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="S. B. Privé">
+        <meta property="og:title" content="S. B. Privé | Perfumes originales">
+        <meta property="og:description" content="Árabes, de diseñador y de nicho, y decants para probarlos en tu piel. Pide por WhatsApp.">
+        <meta property="og:locale" content="es_CO">
+        <meta property="og:url" content="https://sbprive.com/">
+        <meta property="og:image" content="https://sbprive.com/img/compartir.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Logo de S. B. Privé, alta perfumería, en dorado sobre verde">
+        <meta name="twitter:card" content="summary_large_image">
+        <!--color de la barra de navegacion-->
+        <meta name="theme-color" content="#071810">
+        <!--letras, Cinzel, Cormorant Garamond, Jost-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+        <link rel="stylesheet" href="css/estilos.css">
+        <!-- Primero la lista de perfumes y después el código que la usa (defer respeta este orden) -->
+        <script src="js/perfumes.js" defer></script>
+        <script src="js/capturas.js" defer></script>
+        <script src="js/redes.js" defer></script>
+        <script src="js/comun.js" defer></script>
+        <script src="js/main.js" defer></script>
+        <script src="js/test.js" defer></script>
+        <!-- GSAP (la misma versión de Piamonte) solo para la animación de "Elige por tipo".
+             Si no carga, la página funciona igual, sin esa animación -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+        <script src="js/animaciones.js" defer></script>
+        <!-- Humo de fragancia sutil sobre el frasco elegido en la vitrina -->
+        <script src="js/humo.js" defer></script>
+        <!-- Ícono de la pestaña y del celular (cuando guardan la página en la pantalla de inicio) -->
+        <link rel="icon" href="img/logo/icono-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="img/logo/icono-180.png">
+
+        <!-- Datos para Google (JSON-LD): quién es la tienda y cuál es su sitio.
+             Solo lleva datos reales. Si cambia el dominio, cambiar todas las direcciones https://sbprive.com/... -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "OnlineStore",
+                    "@id": "https://sbprive.com/#tienda",
+                    "name": "S. B. Privé",
+                    "telephone": "+573158599499",
+                    "alternateName": "S. B. Privé Alta Perfumería",
+                    "sameAs": ["https://www.instagram.com/s.b.prive/", "https://www.tiktok.com/@s.b.prive2"],
+                    "url": "https://sbprive.com/",
+                    "logo": "https://sbprive.com/img/logo/icono-512.png",
+                    "image": "https://sbprive.com/img/compartir.jpg",
+                    "description": "Perfumes originales árabes, de diseñador y de nicho, y decants para probarlos antes de comprar el frasco. Pedidos por WhatsApp con envíos a toda Colombia.",
+                    "slogan": "Perfume que se lleva como un secreto",
+                    "areaServed": {
+                        "@type": "Country",
+                        "name": "Colombia"
+                    },
+                    "contactPoint": {
+                        "@type": "ContactPoint",
+                        "contactType": "customer service",
+                        "telephone": "+573158599499",
+                        "availableLanguage": "es"
+                    }
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://sbprive.com/#sitio",
+                    "name": "S. B. Privé",
+                    "url": "https://sbprive.com/",
+                    "inLanguage": "es-CO",
+                    "publisher": {
+                        "@id": "https://sbprive.com/#tienda"
+                    }
+                }
+            ]
+        }
+        </script>
+
+    </head>
+
+    <body>
+        <!-- Entrada (igual al diseño "Entrada" del lienzo de diseño): dos puertas verdes con el patrón SB,
+             un sello dorado al centro que se parte en dos al abrirse, un anillo que se dibuja y el lema.
+             Solo se ve con la clase "con-entrada" (la pone el script del <head>). Todo es CSS: se va sola
+             a los 2,1 s aunque el JavaScript falle, y se salta con un toque. aria-hidden: es decoración -->
+        <div class="entrada" aria-hidden="true">
+            <!-- Cada puerta tiene el sello completo, pero solo se ve su mitad: al abrirse, el sello se parte -->
+            <div class="entrada__puerta entrada__puerta--izquierda">
+                <span class="entrada__sello"><img src="img/logo/monograma-verde-128.webp" alt="" width="128" height="133"></span>
+            </div>
+            <div class="entrada__puerta entrada__puerta--derecha">
+                <span class="entrada__sello"><img src="img/logo/monograma-verde-128.webp" alt="" width="128" height="133"></span>
+            </div>
+            <svg class="entrada__anillo" width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="66" fill="none" stroke="#E6CF98" stroke-width="1.5" transform="rotate(-90 75 75)"></circle>
+            </svg>
+            <div class="entrada__lema">
+                <p class="entrada__marca">S. B. PRIVÉ</p>
+                <p class="entrada__frase">Perfume que se lleva<br>como un secreto</p>
+            </div>
+        </div>
+
+        <!-- Para quien usa teclado: el primer Tab muestra este enlace y salta el menú -->
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+        <!-- Franja de arriba: los mensajes se alternan solos (js/comun.js). Sin JavaScript se ve el primero.
+             El botón pausa la franja y las partículas de la vitrina (para quien prefiere que nada se mueva) -->
+        <p class="franja">
+            <!-- Mensajes cortos (máximo unas 34 letras): así cada uno cabe en una línea en el celular -->
+            <span class="franja__mensaje activo">Envío gratis desde el segundo producto</span>
+            <span class="franja__mensaje">Pide antes de las 2:00 p. m. y sale hoy</span>
+            <span class="franja__mensaje">Solo perfumes originales</span>
+            <span class="franja__mensaje">Decants para probar antes del frasco</span>
+            <span class="franja__mensaje">Respuesta en minutos por WhatsApp</span>
+            <button class="franja__pausa" type="button" aria-pressed="false" aria-label="Pausar movimiento">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="2" width="3" height="10"></rect>
+                    <rect x="8" y="2" width="3" height="10"></rect>
+                </svg>
+            </button>
+        </p>
+
+        <header class="encabezado">
+            <a href="#inicio" class="logo">
+                <img src="img/logo/logo-horizontal-dorado.webp" alt="S. B. Privé" width="259" height="80">
+                <!-- El frasco que rocía: adorno junto al logo. Al hacer scroll se presiona y suelta bruma (comun.js) -->
+                <span class="rocio" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" focusable="false">
+                        <g class="rocio__boton"><rect x="13" y="5" width="7" height="5" rx="1"/><path d="M20 7.5h2.5"/></g>
+                        <rect x="14.5" y="10" width="4" height="3"/>
+                        <rect x="11.5" y="13" width="10" height="2.4" rx="0.6"/>
+                        <rect x="8" y="15.4" width="17" height="21" rx="3.5"/>
+                        <path class="rocio__liquido" d="M10 26.5h13"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.9"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.7"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="1"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.6"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.8"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.5"/>
+                    </svg>
+                </span>
+            </a>
+            <!-- Menú: en PC siempre visible; en celular lo abre el botón de las dos rayas (id="menu") -->
+            <nav class="menu" id="menu" aria-label="Navegación principal">
+                <a href="catalogo.html?tipo=arabes">Árabes</a>
+                <a href="catalogo.html?tipo=disenador">De diseñador</a>
+                <a href="catalogo.html?tipo=nicho">De nicho</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="#kit">Decants</a>
+                <a href="#promesas">Por qué elegirnos</a>
+            </nav>
+
+            <div class="encabezado__botones">
+                <!-- Lupa: lleva al buscador del catálogo -->
+                <a class="boton-icono" href="catalogo.html#buscar" aria-label="Buscar perfume">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-4-4"></path>
+                    </svg>
+                </a>
+                <!-- Mi lista: la bolsa con el número de perfumes agregados (la lista vive en el catálogo) -->
+                <a class="boton-icono boton-lista" href="catalogo.html#mi-lista" aria-label="Mi lista: 0 perfumes">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <path d="M6 8h12l-1 12H7L6 8z"></path>
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                    </svg>
+                    <span class="boton-lista__cuenta" aria-hidden="true">0</span>
+                </a>
+            <!-- Menú -->
+                <!-- aria-expanded dice si el menú está abierto; el JavaScript lo cambia a "true" -->
+                <button class="boton-icono boton-menu" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <path d="M4 8h16M4 16h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        <!-- Marquesina bajo el menú (inicio, catálogo y ficha): abre WhatsApp para pedir asesoría.
+             Igual que las del inicio: el texto va cuatro veces, el lector de pantalla lee solo el aria-label,
+             y se detiene con el mouse, el teclado, "Pausar movimiento" o si se pidió menos movimiento -->
+        <a class="marquesina marquesina--menu" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20que%20me%20ayuden%20a%20elegir%20un%20perfume" aria-label="Pedir asesoría por WhatsApp para elegir un perfume">
+            <span class="marquesina__pista" aria-hidden="true">
+                <span class="marquesina__grupo"><span>Asesoría por WhatsApp</span><span class="marquesina__rombo"></span><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Te ayudamos a elegir</span><span class="marquesina__rombo"></span></span>
+                <span class="marquesina__grupo"><span>Asesoría por WhatsApp</span><span class="marquesina__rombo"></span><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Te ayudamos a elegir</span><span class="marquesina__rombo"></span></span>
+                <span class="marquesina__grupo"><span>Asesoría por WhatsApp</span><span class="marquesina__rombo"></span><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Te ayudamos a elegir</span><span class="marquesina__rombo"></span></span>
+                <span class="marquesina__grupo"><span>Asesoría por WhatsApp</span><span class="marquesina__rombo"></span><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Te ayudamos a elegir</span><span class="marquesina__rombo"></span></span>
+            </span>
+        </a>
+
+        <main id="contenido">
+            <section id="inicio" class="inicio">
+                <!-- 1. Inicio: título, selector de aroma y vitrina -->
+                <h1>Perfumes originales, pedidos por WhatsApp</h1>
+                <!-- El precio de entrada más bajo baja la barrera para la primera compra -->
+                <p>Árabes, de diseñador y de nicho, y decants para probarlos antes del frasco.</p>
+                <a class="boton-borde inicio__catalogo" href="catalogo.html">Ver catálogo</a>
+
+                <!-- Selector de aroma (en el paso 6 le damos vida con JavaScript) -->
+                <fieldset class="aromas">
+                    <legend class="aromas__pregunta">¿Cómo quieres oler hoy?</legend>
+                    <div class="aromas__opciones">
+                        <!-- data-aroma: el aroma que lee el JavaScript. El punto de color es la luz de ese aroma en la vitrina -->
+                        <button class="aroma activo" type="button" aria-pressed="true" data-aroma="Dulce"><span class="aroma__nombre">Dulce</span><span class="aroma__pista">Vainilla, ámbar</span></button>
+                        <button class="aroma" type="button" aria-pressed="false" data-aroma="Fresco"><span class="aroma__nombre">Fresco</span><span class="aroma__pista">Cítricos, limpio</span></button>
+                        <button class="aroma" type="button" aria-pressed="false" data-aroma="Amaderado"><span class="aroma__nombre">Amaderado</span><span class="aroma__pista">Maderas, cuero</span></button>
+                        <button class="aroma" type="button" aria-pressed="false" data-aroma="Intenso"><span class="aroma__nombre">Intenso</span><span class="aroma__pista">Oud, especias</span></button>
+                    </div>
+                </fieldset>
+
+                <!-- ¿O prefieres una marca?: los botones los arma js/main.js con las marcas de js/perfumes.js
+                     (de la que más perfumes tiene a la que menos). Al elegir una, la vitrina muestra esa marca -->
+                <div class="marcas" hidden>
+                    <p class="aromas__pregunta" id="titulo-marcas">¿O prefieres una marca?</p>
+                    <div class="marcas__lista" role="group" aria-labelledby="titulo-marcas"></div>
+                </div>
+
+                <!-- Vitrina: el armario se queda quieto, los frascos cambian.
+                     Se ven el arco y las dos primeras repisas (6 frascos), en celular y en computador:
+                     son los 6 primeros perfumes de js/perfumes.js -->
+                <div class="vitrina">
+                    <div class="armario">
+                        <img class="vitrina__fondo" src="img/repisa-cel.webp" alt="" width="687" height="1024" fetchpriority="high">
+                        <!-- La luz de la vitrina: cambia de color según el aroma elegido (ámbar, verde frío, madera, rojo).
+                             Va entre la foto y los frascos: tiñe el mármol y la luz, no los frascos.
+                             OJO: es <span> y no <div> a propósito: las repisas se ubican con .repisa:nth-of-type(),
+                             que cuenta los <div>; si esto fuera un <div>, las repisas se correrían de lugar -->
+                        <span class="armario__luz" aria-hidden="true"></span>
+
+                        <div class="repisa">
+                            <div class="repisa__frascos">
+                                <button class="frasco activo" type="button" aria-label="[PERFUME 1]" aria-pressed="true">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                                <button class="frasco" type="button" aria-label="[PERFUME 2]" aria-pressed="false">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                                <button class="frasco" type="button" aria-label="[PERFUME 3]" aria-pressed="false">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="repisa">
+                            <div class="repisa__frascos">
+                                <button class="frasco" type="button" aria-label="[PERFUME 4]" aria-pressed="false">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                                <button class="frasco" type="button" aria-label="[PERFUME 5]" aria-pressed="false">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                                <button class="frasco" type="button" aria-label="[PERFUME 6]" aria-pressed="false">
+                                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="" width="120" height="144">
+                                </button>
+                            </div>
+                        </div>
+                     </div>
+
+                    <!-- "Otras opciones": la vitrina muestra 6 frascos del aroma o la marca elegida; este botón trae los 6 siguientes -->
+                    <div class="vitrina__mas" hidden>
+                        <button class="boton-borde vitrina__otras" type="button">Otras opciones</button>
+                        <span class="vitrina__pagina" aria-live="polite"></span>
+                        <!-- Con una marca elegida: lleva al catálogo con todos sus perfumes (algunos no tienen frasco en la vitrina) -->
+                        <a class="vitrina__todos" href="catalogo.html" hidden></a>
+                    </div>
+
+                    <!-- Tarjeta del perfume elegido. aria-live avisa al lector de pantalla cuando cambia -->
+                    <div class="tarjeta" aria-live="polite">
+                        <p class="tarjeta__datos">[MARCA] · [TIPO]</p>
+                        <p class="tarjeta__nombre">[NOMBRE DEL PERFUME]</p>
+                        <p class="tarjeta__notas">[Notas: vainilla, ámbar, oud]</p>
+                            <div class="tarjeta__precios">
+                                <span class="tarjeta__precio">[PRECIO]</span>
+                                <span class="tarjeta__decant">Decant [ML]: [PRECIO]</span>
+                            </div>
+                            <!-- El JavaScript cambiará este mensaje por el nombre y el tamaño del perfume elegido -->
+                            <a class="boton-whatsapp" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20pedir%20este%20perfume%3A%20">Pedir por WhatsApp</a>
+                    </div>
+                </div>
+
+                <p class="inicio__ayuda">Toca un frasco para ver qué es y cuánto cuesta.</p>
+                <p class="inicio__confianza"><svg class="icono confianza__icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Te respondemos en minutos, de lunes a sábado, de 8:00 a. m. a 5:00 p. m. Pagas solo cuando confirmes.</p>
+            </section>
+
+            <!-- Marquesina 1: lleva al catálogo.
+                 Toda la franja es un enlace. El texto va cuatro veces seguidas para que el giro no tenga corte, ni en pantallas muy anchas;
+                 la segunda copia se esconde del lector de pantalla (ya lee el aria-label del enlace).
+                 Se detiene al pasar el mouse, con el teclado, con "Pausar movimiento" o si se pidió menos movimiento -->
+            <a class="marquesina marquesina--catalogo" href="catalogo.html" aria-label="Ver el catálogo: perfumes originales árabes, de diseñador y de nicho, decants y envíos a toda Colombia">
+                <span class="marquesina__pista" aria-hidden="true">
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Perfumes originales</span><span class="marquesina__rombo"></span><span>Árabes · Diseñador · Nicho</span><span class="marquesina__rombo"></span><span>Decants para probar antes del frasco</span><span class="marquesina__rombo"></span><span>Envíos a toda Colombia</span><span class="marquesina__rombo"></span><span>Ver el catálogo</span><span class="marquesina__rombo"></span></span>
+                </span>
+            </a>
+
+            <section id="promesas">
+                <!-- 2. Lo que te prometemos: las tres dudas de quien compra perfume en línea -->
+                <h2 class="promesas__titulo">Lo que te prometemos</h2>
+                    <ul class="promesas__lista">
+                        <li class="promesa">
+                            <svg class="icono promesa__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <h3 class="promesa__nombre">Originales</h3>
+                            <p class="promesa__texto">Con factura, código de lote y su sello de fábrica intacto.</p>
+                        </li>
+                        <li class="promesa">
+                            <svg class="icono promesa__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+                            <h3 class="promesa__nombre">A toda Colombia</h3>
+                            <p class="promesa__texto">Envío gratis desde el segundo producto. Llega en 2 a 4 días hábiles.</p>
+                            <ul class="medios medios--claro" aria-label="Transportadoras"><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 17V6H3v11h2"/><path d="M14 9h4l3 4v4h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>Servientrega</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 17V6H3v11h2"/><path d="M14 9h4l3 4v4h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>Interrapidísimo</li></ul>
+                        </li>
+                        <li class="promesa">
+                            <svg class="icono promesa__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                            <h3 class="promesa__nombre">Pagas como prefieras</h3>
+                            <p class="promesa__texto">Elige el que te quede más fácil.</p>
+                            <ul class="medios medios--claro" aria-label="Medios de pago"><li class="medio">Nequi</li><li class="medio">Daviplata</li><li class="medio">PSE</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Débito y crédito</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>Contraentrega</li></ul>
+                        </li>
+                    </ul>
+            </section>
+
+            <section id="mas-pedidos">
+                <!-- 5. Los más pedidos -->
+                 <div class="pedidos__cabecera">
+                    <h2 class="pedidos__titulo">Los más pedidos</h2>
+                    <div class="pedidos__controles">
+                        <!--el js cambia el 1 y el total-->
+                        <span class="pedidos__contador" aria-live="polite"></span>
+                        <button class="boton-flecha" type="button" aria-label="Perfume anterior">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E2A1C" stroke-width="1.6" aria-hidden="true">
+                                <path d="M15 5l-7 7 7 7"></path>
+                            </svg>
+                        </button>
+
+                        <button class="boton-flecha" type="button" aria-label="Perfume siguiente">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E2A1C" stroke-width="1.6" aria-hidden="true">
+                                <path d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>  
+                 </div>
+
+                 <!--la ventana oculta lo que le sale la pista es la que se desplaza-->
+                 <div class="pedidos__ventana">
+                    <div class="pedidos__pista">
+                        <!-- Las tarjetas las crea js/main.js con los perfumes que tienen masPedido: true en js/perfumes.js -->
+                    </div>
+                 </div>
+
+                 <a class="boton-borde" href="catalogo.html">Ver todo el catálogo</a>
+            </section>
+
+            <section id="tipos">
+                <!-- 3. Elige por tipo -->
+                 <h2 class="tipos__titulo">Elige por tipo</h2>
+                 <ul class="tipos__lista">
+                    <li>
+                        <!-- Cada fila abre el catálogo con ese tipo ya filtrado. data-tipo lo usa main.js para el precio "Desde" -->
+                        <a class="tipo" data-tipo="arabes" href="catalogo.html?tipo=arabes">
+                            <span class="tipo__nombre">Árabes</span>
+                            <span class="tipo__desde">Precio por WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tipo" data-tipo="disenador" href="catalogo.html?tipo=disenador">
+                            <span class="tipo__nombre">De diseñador</span>
+                            <span class="tipo__desde">Precio por WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tipo" data-tipo="nicho" href="catalogo.html?tipo=nicho">
+                            <span class="tipo__nombre">De nicho</span>
+                            <span class="tipo__desde">Precio por WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tipo" href="#kit">
+                            <span class="tipo__nombre">Decants</span>
+                            <span class="tipo__desde">Precio por WhatsApp</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="tipos__texto">¿Ya sabes cuál quieres? Escríbenos el nombre y te lo apartamos.</p>
+                <a class="boton-borde" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20apartar%20este%20perfume%3A%20">Apartar mi perfume</a>
+            </section>
+
+            <section id="kit">
+                <!-- 4. Kit de descubrimiento -->
+                 <div class="kit">
+                    <h2 class="kit__titulo">Tres decants, una semana para decidir</h2>
+                    <p class="kit__texto">Elige tres perfumes en decants de 5 ml. Llévalos unos días y quédate con el frasco del que te enamores.</p>
+                <!-- Los tres decants del kit: la foto del decant de S. B. Privé (recortada, sin fondo), tres veces,
+                     como un kit abierto. Es decorativa: el texto de arriba ya dice que son tres decants -->
+                 <div class="kit__trio" aria-hidden="true">
+                    <img src="img/kit/decant.avif" alt="" width="83" height="454" loading="lazy">
+                    <img src="img/kit/decant.avif" alt="" width="83" height="454" loading="lazy">
+                    <img src="img/kit/decant.avif" alt="" width="83" height="454" loading="lazy">
+                 </div>
+
+                 <p class="kit__precio">Kit de descubrimiento · Precio por WhatsApp</p>
+                 <p class="kit__nota">Si luego llevas el frasco completo, te descontamos el valor del kit.</p>
+                 <a class="boton-oscuro" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20armar%20mi%20kit%20de%20tres%20decants">Armar mi kit</a>
+                 <p class="kit__extra">¿Prefieres dos frascos? En el mismo pedido van con envío gratis.</p>
+                 </div>
+            </section>
+
+
+            <section id="regalos">
+                <!-- 6. Llega como un regalo -->
+                 <!--un solo div el css repite el logo como fondo-->
+                 <div class="regalos__patron" aria-hidden="true"></div>
+                <div class="regalos__contenido">
+                    <h2 class="regalos__titulo">Llega como un regalo, aunque sea para ti</h2>
+
+                    <dl class="ritual">
+                        <div class="ritual__paso">
+                            <dt>Caja sellada</dt>
+                            <dd>Resistente y con nuestro logo, para envíos a toda Colombia.</dd>
+                        </div>
+                        <div class="ritual__paso">
+                            <dt>En Cali, el mismo día</dt>
+                            <dd>Te lo llevamos en bolsa.</dd>
+                        </div>
+                        <div class="ritual__paso">
+                            <dt>Factura y código de lote</dt>
+                            <dd>Van con cada pedido.</dd>
+                        </div>
+                         <div class="ritual__paso">
+                            <dt>Sello de fábrica</dt>
+                            <dd>El frasco llega con su sello intacto.</dd>
+                        </div>
+                    </dl>
+                    <p class="regalos__nota">Y si quieres, te ayudamos a armar un kit de regalo con varios perfumes.</p>
+                </div>
+            </section>
+
+            <!-- 7. Ya les llegó: las capturas que mandan los clientes.
+                 Las capturas se agregan en js/capturas.js; el JavaScript las pone aquí y muestra la sección.
+                 hidden: mientras no haya capturas (o sin JavaScript), la sección no se ve -->
+            <section id="ya-les-llego">
+                 <h2 class="capturas__titulo">Ya les llegó</h2>
+                 <p class="capturas__texto">Lo que nos escriben quienes ya recibieron su perfume.</p>
+                 <!-- Cada captura: la foto (se toca para verla en grande), una frase y el perfume. Las crea main.js -->
+                 <ul class="capturas__lista"></ul>
+                 <!-- Puntos de posición (solo en celular, donde se desliza): main.js crea uno por captura -->
+                 <div class="capturas__guia" aria-hidden="true">
+                    <span class="capturas__puntos"></span>
+                    <span class="capturas__ayuda">Desliza para ver más</span>
+                 </div>
+            </section>
+
+            <!-- Visor: la captura en grande. <dialog> ya trae lo necesario: se cierra con Esc
+                 y el resto de la página queda inactivo mientras está abierto -->
+            <dialog class="visor" aria-label="Captura en grande">
+                <img class="visor__foto" src="" alt="">
+                <button class="visor__cerrar" type="button" aria-label="Cerrar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </dialog>
+
+            <!-- Síguenos: reels y publicaciones de Instagram (y TikTok). Las arma main.js con js/redes.js.
+                 Son enlaces a Instagram: la página no carga nada de Instagram -->
+            <section id="redes" class="redes" aria-labelledby="titulo-redes">
+                <div class="redes__arriba">
+                    <p class="redes__antetitulo">Síguenos</p>
+                    <h2 class="redes__titulo" id="titulo-redes">Míralos antes de olerlos</h2>
+                    <p class="redes__texto">Reels de perfumes y lo que va llegando a la tienda.</p>
+                    <a class="redes__usuario" href="#[URL DE INSTAGRAM]" target="_blank" rel="noopener noreferrer">@[USUARIO DE INSTAGRAM]</a>
+                </div>
+                <ul class="redes__lista"></ul>
+                <!-- Reproductor del reel: se abre al tocarlo, con sonido. <dialog> ya trae Esc y deja inactivo el resto -->
+                <dialog class="reproductor" aria-label="Reel de S. B. Privé">
+                    <video class="reproductor__video" controls playsinline preload="none"></video>
+                    <button class="reproductor__cerrar" type="button" aria-label="Cerrar">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                    </button>
+                </dialog>
+                <div class="redes__botones">
+                    <a class="boton-borde redes__instagram" href="#[URL DE INSTAGRAM]" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a>
+                    <a class="redes__tiktok" href="#[URL DE TIKTOK]" target="_blank" rel="noopener noreferrer">También en TikTok</a>
+                </div>
+            </section>
+
+            <!-- Marquesina 2: abre WhatsApp para armar el kit (va en sentido contrario a la primera).
+                 Toda la franja es un enlace. El texto va cuatro veces seguidas para que el giro no tenga corte, ni en pantallas muy anchas;
+                 la segunda copia se esconde del lector de pantalla (ya lee el aria-label del enlace).
+                 Se detiene al pasar el mouse, con el teclado, con "Pausar movimiento" o si se pidió menos movimiento -->
+            <a class="marquesina marquesina--kit" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20armar%20mi%20kit%20de%20tres%20decants" aria-label="Armar mi kit de tres decants por WhatsApp">
+                <span class="marquesina__pista" aria-hidden="true">
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                    <span class="marquesina__grupo"><span>Tres decants, una semana para decidir</span><span class="marquesina__rombo"></span><span>Arma tu kit de descubrimiento</span><span class="marquesina__rombo"></span><span>Te asesoramos por WhatsApp</span><span class="marquesina__rombo"></span></span>
+                </span>
+            </a>
+
+            <section id="como-pedir">
+                <!-- 8. Así pides -->
+                 <h2 class="pasos__titulo">Así pides</h2>
+                 <ol class="pasos__lista">
+                    <li class="paso">
+                        <svg class="icono paso__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5h4v3.5h-4z"/><path d="M8.5 6h7"/><rect x="5.5" y="8" width="13" height="13.5" rx="2.5"/><path d="M9 14h6"/></svg>
+                        <p class="paso__verbo">Elige</p> 
+                        <p class="paso__texto">Toca un frasco en la vitrina o mira los más pedidos.</p>   
+                    </li>
+                    <li class="paso">
+                        <svg class="icono paso__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                        <p class="paso__verbo">Escribe</p>
+                        <p class="paso__texto">Mándanos el nombre del perfume que quieres.</p>
+                    </li>
+                    <li class="paso">
+                        <svg class="icono paso__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                        <p class="paso__verbo">Paga</p>
+                        <p class="paso__texto">Te respondemos en minutos con disponibilidad y formas de pago.</p>
+                    </li>
+                    <li class="paso">
+                        <svg class="icono paso__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 11 5 12 8c1-3 2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+                        <p class="paso__verbo">Recibe</p>
+                        <p class="paso__texto">En 2 a 4 días hábiles a toda Colombia. En Cali, el mismo día.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="preguntas">
+                <!-- 9. Preguntas -->
+                 <h2 class="preguntas__titulo">Preguntas</h2>
+                 <!-- Acordeón: cada pregunta es un <details> que se abre al tocarla (HTML nativo: funciona sin JavaScript,
+                      con teclado y con lector de pantalla). Las que tienen id (envios, cambios) se abren solas
+                      cuando se llega desde los enlaces del pie de página (js/main.js) -->
+                 <div class="preguntas__lista">
+                    <details class="pregunta">
+                        <summary>¿Los perfumes son originales?</summary>
+                        <p class="pregunta__respuesta">Sí. Cada pedido va con factura y código de lote, y el frasco llega con su sello de fábrica intacto.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Cómo sé que no es una réplica?</summary>
+                        <p class="pregunta__respuesta">Cada pedido va con su factura y el código de lote del perfume, y el frasco llega con el sello de fábrica intacto. Si tienes dudas, pregúntanos antes de pagar.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Qué es un decant?</summary>
+                        <p class="pregunta__respuesta">Es una porción del perfume original en un frasco pequeño, para probarlo antes de comprar el frasco completo.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Cuánto demora en llegar?</summary>
+                        <p class="pregunta__respuesta">Llega en 2 a 4 días hábiles con Servientrega o Interrapidísimo, según tu ciudad. En Cali te lo llevamos el mismo día.</p>
+                    </details>
+                    <details class="pregunta" id="envios">
+                        <summary>¿Cuánto cuesta el envío?</summary>
+                        <p class="pregunta__respuesta">Es gratis desde el segundo producto. Si pides uno solo, el valor depende de tu ciudad y te lo decimos por WhatsApp antes de confirmar.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Qué formas de pago hay?</summary>
+                        <p class="pregunta__respuesta">Nequi, Daviplata, PSE, tarjeta débito o crédito, o contraentrega. Si pagas contra entrega, tu pedido queda confirmado cuando nos escribes y confirmas tu dirección y tus datos.</p>
+                    </details>
+                    <details class="pregunta" id="cambios">
+                        <summary>¿Y si mi pedido llega con algún problema?</summary>
+                        <p class="pregunta__respuesta">Tienes 5 días después de la entrega para avisarnos por WhatsApp, con fotos o video del producto y del empaque, y lo revisamos contigo.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Cuánto dura el perfume en la piel?</summary>
+                        <p class="pregunta__respuesta">Depende de la piel de cada persona. En cada perfume te mostramos cuánto dura y qué tan lejos se siente.</p>
+                    </details>
+                 </div>
+                <p class="preguntas__texto">Si tienes otra pregunta, escríbenos por WhatsApp y te respondemos en minutos, de lunes a sábado, de 8:00 a. m. a 5:00 p. m.</p>
+                <a class="boton-whatsapp" href="https://wa.me/573158599499?text=Hola%2C%20tengo%20una%20pregunta%3A%20">Preguntar por WhatsApp</a>
+            </section>
+            <section id="ayuda">
+                <!-- 10. ¿No sabes cuál elegir? -->
+                 <div class="ayuda__imagen">
+                    <img src="img/logo/logo-dorado.webp" alt="S. B. Privé, alta perfumería" width="600" height="462" loading="lazy">
+                 </div>
+                 <div class="ayuda__contenido">
+                    <h2 class="ayuda__titulo">¿No sabes cuál elegir?</h2>
+                    <p class="ayuda__texto">Responde tres preguntas y te recomendamos tres perfumes. O escríbenos y te ayudamos a escoger.</p>
+
+                    <!-- Test "¿Cuál es tu perfume?": tres preguntas, una a la vez, y al final tres perfumes recomendados.
+                         Va escondido (hidden) y el JavaScript lo muestra: sin JavaScript queda solo el botón de WhatsApp -->
+                    <form class="test" id="test" hidden>
+                        <!-- "Pregunta 1 de 3": aria-live para que el lector de pantalla avise al cambiar de pregunta -->
+                        <p class="test__paso" aria-live="polite">Pregunta 1 de 3</p>
+
+                        <fieldset class="test__pregunta">
+                            <legend>¿Cómo quieres oler?</legend>
+                            <label><input type="radio" name="aroma" value="Dulce"> Dulce <span>Vainilla, ámbar, caramelo</span></label>
+                            <label><input type="radio" name="aroma" value="Fresco"> Fresco <span>Cítricos, mar, limpio</span></label>
+                            <label><input type="radio" name="aroma" value="Amaderado"> Amaderado <span>Maderas, cuero, tierra</span></label>
+                            <label><input type="radio" name="aroma" value="Intenso"> Intenso <span>Oud, especias, profundo</span></label>
+                        </fieldset>
+
+                        <fieldset class="test__pregunta" hidden>
+                            <legend>¿Para cuándo?</legend>
+                            <label><input type="radio" name="momento" value="dia"> De día</label>
+                            <label><input type="radio" name="momento" value="noche"> De noche</label>
+                            <label><input type="radio" name="momento" value="ocasion"> Para una ocasión especial</label>
+                        </fieldset>
+
+                        <fieldset class="test__pregunta" hidden>
+                            <legend>¿Qué tan intenso?</legend>
+                            <label><input type="radio" name="intensidad" value="suave"> Cerca de la piel <span>Solo lo nota quien se acerca</span></label>
+                            <label><input type="radio" name="intensidad" value="media"> Que se note <span>Te acompaña sin llenar el lugar</span></label>
+                            <label><input type="radio" name="intensidad" value="fuerte"> Que deje huella <span>Se queda en el lugar cuando te vas</span></label>
+                        </fieldset>
+
+                        <button class="test__atras" type="button" hidden>Atrás</button>
+
+                        <!-- Resultado: lo llena el JavaScript con tres tarjetas de js/perfumes.js -->
+                        <div class="test__resultado" hidden>
+                            <h3 class="test__titulo" tabindex="-1">Te recomendamos</h3>
+                            <ul class="catalogo__lista test__lista"></ul>
+                            <a class="boton-whatsapp test__whatsapp" href="https://wa.me/573158599499">Pedir asesoría con mis respuestas</a>
+                            <button class="test__otra-vez" type="reset">Volver a empezar</button>
+                        </div>
+                    </form>
+
+                    <a class="boton-whatsapp ayuda__whatsapp" href="https://wa.me/573158599499?text=Hola%2C%20no%20s%C3%A9%20cu%C3%A1l%20perfume%20elegir.%20%C2%BFMe%20ayudan%3F">Ayuda por WhatsApp</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">
+            <!-- Enlaces y nombre de la marca -->
+                <nav class="pie__nav" aria-label="Navegación del pie de página">
+                    <a href="catalogo.html">Catálogo</a>
+                    <a href="#envios">Envíos</a>
+                    <a href="#cambios">Problemas con tu pedido</a>
+                    <a href="terminos.html">Términos</a>
+                    <a href="privacidad.html">Privacidad</a>
+                    <a href="#[URL DE INSTAGRAM]" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="#[URL DE TIKTOK]" target="_blank" rel="noopener noreferrer">TikTok</a>
+                </nav>
+                <!-- Medios de pago y transportadoras: el comprador ve de un vistazo cómo paga y quién le lleva el pedido -->
+                <div class="pie__medios">
+                    <p class="pie__titulo">Pagas con</p>
+                    <ul class="medios " aria-label="Medios de pago"><li class="medio">Nequi</li><li class="medio">Daviplata</li><li class="medio">PSE</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Débito y crédito</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>Contraentrega</li></ul>
+                    <p class="pie__titulo">Enviamos con</p>
+                    <ul class="medios " aria-label="Transportadoras"><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 17V6H3v11h2"/><path d="M14 9h4l3 4v4h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>Servientrega</li><li class="medio"><svg class="icono medio__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 17V6H3v11h2"/><path d="M14 9h4l3 4v4h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>Interrapidísimo</li></ul>
+                </div>
+                <p class="pie__legal">&copy; 2026 S. B. Privé. Alta perfumería, Cali.</p>
+                <p class="pie__credito">Hecho por Esteban Muñoz · <a href="https://estebandev.online/" target="_blank" rel="noopener">Mira mi portafolio</a></p>
+                <!--nombre gigante cortado-->
+                <p class="pie__marca" aria-hidden="true">S. B. Privé</p>
+        </footer>
+
+        <!--barra fija de navegacion whastapp solo celular-->
+        <a class="barra-whatsapp" href="https://wa.me/573158599499?text=Hola%2C%20quiero%20pedir%20un%20perfume">Pedir por WhatsApp</a>
+
+        
+    </body>
+    </html>
+
+
+
+
+
+
+
